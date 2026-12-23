@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Romaneio</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#ffd43b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Romaneio">
+<style>
+@font-face{font-family:Barlow;src:url(fonte.woff2);font-weight:600}
+:root{color-scheme:light;--via:#ffd43b;--tinta:#1b2a63;--papel:#fff;--linha:#d9deee;--fraco:#5a648a;--alerta:#b3261e;--fundo-ok:#eef1fa}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--papel:#141a30;--tinta:#e6eaff;--linha:#303a60;--fraco:#a5aed3;--alerta:#ff9d94;--fundo-ok:#1c2442}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.4 system-ui,sans-serif;touch-action:manipulation}
+#app{min-height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:auto}
+header{background:var(--via);color:#1b2a63;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;position:sticky;top:0;z-index:2}
+header .topo{display:flex;align-items:center;gap:4px}
+h1{font:600 30px/1.1 Barlow,sans-serif;margin:0;flex:1;overflow-wrap:anywhere}
+header p{margin:4px 0 0}
+main{flex:1;padding-bottom:16px}
+footer{position:sticky;bottom:0;background:var(--papel);border-top:1px solid var(--linha);padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:10px}
+button{font:600 18px/1.2 Barlow,sans-serif;color:inherit;background:none;border:0;min-height:48px;padding:0 14px;border-radius:8px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4c6fff;outline-offset:2px}
+.forte{background:#1b2a63;color:#fff;flex:1;min-height:58px;font-size:20px}
+@media(prefers-color-scheme:dark){.forte{background:var(--via);color:#1b2a63}}
+.leve{border:2px solid currentColor}
+.icone{padding:0;width:48px;flex:none;display:grid;place-items:center}
+.icone svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.topo>.icone:first-child{margin-left:-14px}.topo>.icone:last-child{margin-right:-14px}
+.barra{height:10px;border-radius:5px;background:#1b2a6330;margin-top:10px;overflow:hidden}
+.barra i{display:block;height:100%;background:#1b2a63;transition:width .2s}
+.lin{border-bottom:1px solid var(--linha);display:flex;align-items:center}
+.pedido{width:100%;text-align:left;font:inherit;padding:14px 16px;border-radius:0;flex:1}
+.pedido b{display:block;font:600 22px/1.2 Barlow,sans-serif;overflow-wrap:anywhere}
+.pedido span,.dica{color:var(--fraco)}
+.dica{padding:12px 16px;margin:0}
+.vazio{padding:40px 24px;text-align:center}.vazio h2{font:600 26px/1.15 Barlow,sans-serif;margin:0 0 8px}
+.marca{flex:1;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;padding:10px 0 10px 16px;min-height:72px;border-radius:0}
+.cx{flex:none;width:34px;height:34px;border:3px solid currentColor;border-radius:7px;display:grid;place-items:center}
+.cx svg{width:24px;fill:none;stroke:var(--papel);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.ok{background:var(--fundo-ok)}.ok .cx{background:currentColor}.ok .cx svg{visibility:visible;stroke:var(--papel)}
+.ok .txt{text-decoration:line-through;color:var(--fraco)}.ok img{opacity:.45}
+.corpo{flex:1;display:block}.txt{display:block;font-size:19px;overflow-wrap:anywhere}
+.letra{display:block;max-width:100%;max-height:54px;border-radius:4px;margin-bottom:4px;background:#fff}
+.duv{display:block;color:var(--alerta);font-size:15px}
+.rev{display:block;padding:12px 4px 12px 16px}.rev>div{display:flex;align-items:center}
+input,textarea{font:inherit;font-size:18px;color:inherit;background:transparent;border:2px solid var(--linha);border-radius:8px;padding:10px 12px;width:100%;min-height:48px}
+.duvidoso input{border-color:var(--alerta)}
+.filtro{display:flex;gap:8px;padding:10px 16px}.filtro button{flex:1;border:2px solid var(--linha)}.filtro [aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+#area{position:relative;margin:16px auto;touch-action:none;width:fit-content;max-width:calc(100% - 32px);user-select:none;-webkit-user-select:none}
+#area canvas{display:block;max-width:100%;max-height:60dvh}
+#quadro{position:absolute;border:3px solid var(--via);box-shadow:0 0 0 1px #1b2a63}
+#quadro b{position:absolute;width:48px;height:48px;margin:-24px;display:grid;place-items:center}
+#quadro b::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--via);border:3px solid #1b2a63}
+#area .fora{position:absolute;inset:0;overflow:hidden;pointer-events:none}.fora i{position:absolute;box-shadow:0 0 0 3000px #0a102a99}
+dialog{border:0;border-radius:14px;width:min(560px,calc(100% - 24px));background:var(--papel);color:var(--tinta);padding:20px;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#0a102ab0}dialog h2{font:600 24px/1.15 Barlow,sans-serif;margin:0 0 12px}
+dialog .bts{display:grid;gap:10px;margin-top:16px}dialog .letra{max-height:90px;margin-bottom:10px}
+.perigo{color:var(--alerta)}#foto img{width:100%;display:block;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="app"></div>
+<input type="file" id="camera" accept="image/*" capture="environment" hidden>
+<input type="file" id="galeria" accept="image/*" hidden>
+<dialog id="dlg"></dialog>
+<script src="leitor.js"></script><script src="app.js"></script></body></html>
